@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wembo | Gorilla Tag'i Ogren</title>
+    <meta
+      name="description"
+      content="Gorilla Tag'i ogrenmek icin animasyonlu, cok dilli ve GitHub Pages uyumlu rehber site."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="loader" id="loader" aria-live="polite">
+      <div class="loader-ring"></div>
+      <div class="loader-title" data-admin-bind="loadingText">Wembo</div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Wembo ana sayfa">
+        <span class="brand-mark">W</span>
+        <span data-admin-bind="brand">Wembo</span>
+      </a>
+      <nav class="nav" aria-label="Ana gezinme">
+        <a href="#home" data-i18n="navHome">Ana Sayfa</a>
+        <a href="#game" data-i18n="navGame">Oyun</a>
+        <button class="icon-button" id="adminOpen" type="button" aria-label="Admin panelini ac" title="Admin">
+          <span aria-hidden="true">A</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="scene" aria-hidden="true">
+          <div class="runner runner-a"></div>
+          <div class="runner runner-b"></div>
+          <div class="runner runner-c"></div>
+          <div class="vine vine-a"></div>
+          <div class="vine vine-b"></div>
+          <div class="pulse-orbit"></div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="eyebrow">Wembo rehberi</p>
+          <h1 data-admin-bind="heroTitle" data-i18n="heroTitle">Gorilla Tag'i ogren</h1>
+          <p data-admin-bind="heroSubtitle" data-i18n="heroSubtitle">
+            Hareket, topluluk, kozmetikler, eventler ve baslangic ipuclariyla oyuna hizli gir.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#game" data-i18n="startLearning">Ogrenmeye basla</a>
+            <button class="secondary-action" type="button" id="randomTip" data-i18n="randomTip">Rastgele bilgi</button>
+          </div>
+        </div>
+
+        <aside class="tip-panel" aria-live="polite">
+          <span data-i18n="dailyTip">Gunun bilgisi</span>
+          <strong id="tipText" data-i18n="tipDailyRocks">
+            Her gun duzenli girersen gunluk 100 shiny rocks kazanirsin.
+          </strong>
+        </aside>
+      </section>
+
+      <section class="info-band" id="generalInfo" aria-label="Genel bilgiler">
+        <article class="info-pill">
+          <span>100</span>
+          <p data-i18n="factRocks">Her gun oyuna girersen 100 shiny rocks alabilir, kozmetiklere harcayabilirsin.</p>
+        </article>
+        <article class="info-pill">
+          <span>Boost</span>
+          <p data-i18n="factBoost">Taglenirsen sana boost gelir ve bir sure daha hizli hareket edersin.</p>
+        </article>
+        <article class="info-pill">
+          <span>FP</span>
+          <p data-i18n="factFinger">YouTube kanalini buyutur ve topluluga katkida bulunursan Finger Painter alabilirsin.</p>
+        </article>
+        <article class="info-pill">
+          <span>Fun</span>
+          <p data-i18n="factEvents">Eventler, Frank and Beans gibi eglenceli detaylarla oyunu daha canli yapar.</p>
+        </article>
+      </section>
+
+      <section class="game-section" id="game">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="gameEyebrow">Oyun sekmesi</p>
+          <h2 data-admin-bind="gameTitle" data-i18n="gameTitle">Gorilla Tag'a basla</h2>
+          <p data-i18n="gameSubtitle">
+            Asagidaki 8 alan, baslangictan mod kurulumuna kadar ana konulari hizli ve net anlatir.
+          </p>
+        </div>
+
+        <div class="card-grid" id="guideGrid"></div>
+
+        <div class="language-strip" aria-label="Dil secenekleri">
+          <label for="languageSelect" data-i18n="languageLabel">Dil secenekleri</label>
+          <select id="languageSelect">
+            <option value="tr">Turkce</option>
+            <option value="en">English</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Espanol</option>
+            <option value="fr">Francais</option>
+          </select>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="admin-modal" id="adminModal">
+      <form class="admin-shell" method="dialog">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">Admin</span>
+            <h2>Site kontrol paneli</h2>
+          </div>
+          <button class="icon-button" value="close" aria-label="Paneli kapat" type="submit">x</button>
+        </div>
+
+        <div class="login-panel" id="loginPanel">
+          <label>
+            Admin sifresi
+            <input id="adminPassword" type="password" placeholder="Sifre" autocomplete="current-password" />
+          </label>
+          <button class="primary-action" id="loginButton" type="button">Panele gir</button>
+          <p class="small-note" id="loginMessage">Sifre sadece site sahibi tarafindan bilinmelidir.</p>
+        </div>
+
+        <div class="admin-controls" id="adminControls" hidden>
+          <label>
+            Marka adi
+            <input data-setting="brand" type="text" />
+          </label>
+          <label>
+            Loading yazisi
+            <input data-setting="loadingText" type="text" />
+          </label>
+          <label>
+            Ana baslik
+            <input data-setting="heroTitle" type="text" />
+          </label>
+          <label>
+            Ana aciklama
+            <textarea data-setting="heroSubtitle" rows="3"></textarea>
+          </label>
+          <label>
+            Oyun basligi
+            <input data-setting="gameTitle" type="text" />
+          </label>
+          <label>
+            Tema rengi
+            <input data-setting="accent" type="color" />
+          </label>
+          <label>
+            Duyuru cubugu
+            <input data-setting="announcement" type="text" placeholder="Bos birakirsan gizlenir" />
+          </label>
+          <label>
+            Site arka plan fotografi
+            <input id="backgroundImageInput" type="file" accept="image/*" />
+          </label>
+          <div class="image-admin-grid" id="cardImageControls"></div>
+          <div class="admin-actions">
+            <button class="primary-action" id="saveSettings" type="button">Kaydet</button>
+            <button class="secondary-action" id="exportSettings" type="button">site-data.json indir</button>
+            <label class="secondary-action import-action">
+              site-data.json yukle
+              <input id="importSettings" type="file" accept="application/json,.json" />
+            </label>
+            <button class="secondary-action" id="resetSettings" type="button">Sifirla</button>
+          </div>
+          <p class="small-note">Kaydet bu tarayicida hemen gosterir. Herkeste kalici olmasi icin indirilen site-data.json dosyasini GitHub Pages dosyalarinin yanina yukle.</p>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="announcement" id="announcement" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
